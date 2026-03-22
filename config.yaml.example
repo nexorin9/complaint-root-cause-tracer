@@ -1,0 +1,49 @@
+# 投诉根因反向追溯系统 - 配置文件示例
+# 复制此文件为 config.yaml 并修改相应配置
+
+# LLM 配置
+llm:
+  # 使用的模型：gpt-4o, gpt-4o-mini, claude-sonnet-4-20250514, claude-opus-4-20250514
+  model: gpt-4o
+  # API 密钥来源：env (从环境变量读取) 或直接填写密钥
+  api_key_source: env
+  # 直接填写 API 密钥（优先级高于 api_key_source）
+  # api_key: your_api_key_here
+  # 温度参数 (0.0-1.0)
+  temperature: 0.7
+  # 最大 tokens
+  max_tokens: 1024
+
+# 分析配置
+analysis:
+  # 因果链最大追溯深度
+  max_depth: 3
+  # 是否启用缓存
+  cache_enabled: true
+  # 批量处理并发数
+  parallel: 1
+
+# 报告配置
+report:
+  # 默认输出格式：json, csv, html, text
+  default_format: json
+  # 报告输出目录
+  output_dir: output
+
+# 日志配置
+logging:
+  # 日志级别：DEBUG, INFO, WARNING, ERROR
+  level: INFO
+  # 日志文件路径
+  file: logs/app.log
+  # 是否输出到控制台
+  console: true
+
+# Web 应用配置
+web:
+  # 服务端口
+  port: 5000
+  # 是否开启调试模式
+  debug: false
+  # 主机地址
+  host: 127.0.0.1

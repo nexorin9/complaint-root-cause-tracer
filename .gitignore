@@ -1,0 +1,46 @@
+# Environment
+.env
+.venv/
+venv/
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Node (if any)
+node_modules/
+
+# Data & Logs
+data/*.csv
+data/*.xlsx
+logs/
+*.log
+
+# Cache
+.cache/
+tmp/
+temp/
+
+# Round metadata (not project file)
+score.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

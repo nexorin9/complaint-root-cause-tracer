@@ -1,0 +1,232 @@
+{
+  "version": "1.0",
+  "description": "投诉根因分类体系配置",
+  "categories": {
+    "process": {
+      "label": "流程问题",
+      "subtypes": {
+        "P001": {
+          "name": "预约流程",
+          "description": "预约挂号、预约检查等流程不合理或执行不到位",
+          "keywords": ["预约", "挂号", "预约号", "预约检查"]
+        },
+        "P002": {
+          "name": "就诊流程",
+          "description": "问诊、诊断、治疗等就诊环节存在问题和延误",
+          "keywords": ["就诊", "问诊", "诊断", "排队", "等待"]
+        },
+        "P003": {
+          "name": "入院流程",
+          "description": "入院登记、病房安排等流程不畅",
+          "keywords": ["入院", "住院", "床位", "病房"]
+        },
+        "P004": {
+          "name": "出院流程",
+          "description": "出院结算、文件办理等流程复杂或缓慢",
+          "keywords": ["出院", "结算", "出院手续"]
+        },
+        "P005": {
+          "name": "转科流程",
+          "description": "患者转科、会诊等流程存在问题",
+          "keywords": ["转科", "会诊", "转诊"]
+        },
+        "P006": {
+          "name": "缴费流程",
+          "description": "费用缴纳、费用查询等环节不便捷",
+          "keywords": ["缴费", "收费", "费用", "付款"]
+        },
+        "P007": {
+          "name": "取药/发药流程",
+          "description": "药房取药、处方发药等流程问题",
+          "keywords": ["取药", "药房", "药品", "缺货", "发药"]
+        },
+        "P008": {
+          "name": "检查流程",
+          "description": "检查预约、检查等待、报告获取等流程问题",
+          "keywords": ["检查", "报告", "CT", "MRI", "超声", "化验"]
+        },
+        "P009": {
+          "name": "退费流程",
+          "description": "费用退还流程复杂或不合理",
+          "keywords": ["退费", "退款", "退还"]
+        },
+        "P010": {
+          "name": "排队叫号流程",
+          "description": "排队管理、叫号系统等问题",
+          "keywords": ["排队", "叫号", "插队", "顺序"]
+        }
+      }
+    },
+    "system": {
+      "label": "系统问题",
+      "subtypes": {
+        "S001": {
+          "name": "医院信息系统",
+          "description": "HIS系统故障、数据错误、功能缺陷等问题",
+          "keywords": ["HIS", "系统", "宕机", "崩溃", "故障"]
+        },
+        "S002": {
+          "name": "检验信息系统",
+          "description": "LIS系统问题导致检验报告延误或错误",
+          "keywords": ["LIS", "检验系统", "化验系统"]
+        },
+        "S003": {
+          "name": "影像归档和通信系统",
+          "description": "PACS系统问题导致影像查看困难",
+          "keywords": ["PACS", "影像", "CT", "MRI", "X光"]
+        },
+        "S004": {
+          "name": "放射信息系统",
+          "description": "RIS系统问题",
+          "keywords": ["RIS", "放射"]
+        },
+        "S005": {
+          "name": "电子病历系统",
+          "description": "EMR系统问题导致病历书写、查看困难",
+          "keywords": ["EMR", "电子病历", "病历系统"]
+        },
+        "S006": {
+          "name": "公共卫生信息系统",
+          "description": "PHIS系统对接或数据问题",
+          "keywords": ["PHIS", "公卫"]
+        },
+        "S007": {
+          "name": "医保系统",
+          "description": "医保报销、医保结算系统问题",
+          "keywords": ["医保", "社保", "报销"]
+        },
+        "S008": {
+          "name": "预约系统",
+          "description": "在线预约平台、预约挂号系统问题",
+          "keywords": ["预约系统", "网上预约", "预约平台"]
+        },
+        "S009": {
+          "name": "叫号系统",
+          "description": "智能叫号、自助签到等系统故障",
+          "keywords": ["叫号系统", "签到机", "自助机"]
+        },
+        "S010": {
+          "name": "挂号系统",
+          "description": "挂号系统故障或数据问题",
+          "keywords": ["挂号系统", "自助挂号"]
+        }
+      }
+    },
+    "personnel": {
+      "label": "人员问题",
+      "subtypes": {
+        "H001": {
+          "name": "医生",
+          "description": "医生服务态度、专业水平、沟通能力等问题",
+          "keywords": ["医生", "大夫", "问诊", "态度"]
+        },
+        "H002": {
+          "name": "护士",
+          "description": "护士服务态度、护理质量等问题",
+          "keywords": ["护士", "护理", "打针", "换药"]
+        },
+        "H003": {
+          "name": "技师",
+          "description": "检验技师、影像技师操作或服务问题",
+          "keywords": ["技师", "检验员", "操作"]
+        },
+        "H004": {
+          "name": "药师",
+          "description": "药师发药、用药指导等服务问题",
+          "keywords": ["药师", "发药", "用药"]
+        },
+        "H005": {
+          "name": "挂号/收费员",
+          "description": "窗口人员服务态度、效率问题",
+          "keywords": ["收费员", "挂号员", "窗口"]
+        },
+        "H006": {
+          "name": "行政人员",
+          "description": "医院行政人员服务或协调问题",
+          "keywords": ["行政", "办公"]
+        },
+        "H007": {
+          "name": "护工/保洁/保安",
+          "description": "辅助人员服务态度和工作质量问题",
+          "keywords": ["护工", "保洁", "保安", "导医"]
+        }
+      }
+    },
+    "management": {
+      "label": "管理问题",
+      "subtypes": {
+        "M001": {
+          "name": "资源配置",
+          "description": "医疗资源（床位、设备、药品）配置不合理",
+          "keywords": ["资源", "床位", "设备", "药品"]
+        },
+        "M002": {
+          "name": "排班管理",
+          "description": "医护人员排班不合理导致服务不足",
+          "keywords": ["排班", "人手", "值班"]
+        },
+        "M003": {
+          "name": "培训不足",
+          "description": "人员培训不足导致服务能力欠缺",
+          "keywords": ["培训", "学习"]
+        },
+        "M004": {
+          "name": "监督不足",
+          "description": "服务质量监督不到位",
+          "keywords": ["监督", "考核", "检查"]
+        },
+        "M005": {
+          "name": "制度/政策",
+          "description": "医院制度或政策不合理或执行不到位",
+          "keywords": ["制度", "政策", "规定", "流程"]
+        },
+        "M006": {
+          "name": "沟通协调",
+          "description": "部门间沟通协调不畅",
+          "keywords": ["沟通", "协调", "推诿", "踢皮球"]
+        },
+        "M007": {
+          "name": "安全管理",
+          "description": "医院安全管理存在隐患",
+          "keywords": ["安全", "隐患", "事故"]
+        },
+        "M008": {
+          "name": "绩效管理",
+          "description": "绩效考核、激励制度不合理",
+          "keywords": ["绩效", "考核", "激励"]
+        }
+      }
+    }
+  },
+  "department_mapping": {
+    "内科": ["consultation", "doctor", "scheduling", "emr", "communication"],
+    "外科": ["consultation", "doctor", "surgery_schedule", "emr"],
+    "儿科": ["consultation", "doctor", "nurse", "queue", "scheduling"],
+    "妇产科": ["consultation", "doctor", "nurse", "admission", "emr"],
+    "急诊": ["emergency", "doctor", "nurse", "queue", "system_crash"],
+    "药房": ["prescription", "pharmacist", "phis", "drug_stock"],
+    "收费处": ["payment", "receptionist", "his", "refund"],
+    "检验科": ["examination", "technician", "lis", "report_delay"],
+    "影像科": ["examination", "technician", "pacs", "report_delay"],
+    "放射科": ["examination", "technician", "ris", "pacs"],
+    "超声科": ["examination", "technician", "pacs"],
+    "内科门诊": ["appointment", "queue", "doctor", "emr"],
+    "外科门诊": ["appointment", "queue", "doctor", "emr"],
+    "体检科": ["appointment", "queue", "report_delay", "communication"],
+    "住院部": ["admission", "discharge", "nurse", "bed_allocation"],
+    "ICU": ["consultation", "nurse", "equipment", "safety"],
+    "手术室": ["surgery_schedule", "doctor", "nurse", "equipment"],
+    "行政": ["admin", "policy", "communication", "supervision"],
+    "导诊台": ["receptionist", "support_staff", "queue", "appointment"],
+    "挂号处": ["registration_sys", "receptionist", "appointment", "queue"]
+  },
+  "system_mapping": {
+    "HIS": ["his", "payment", "registration_sys"],
+    "LIS": ["lis", "examination", "report_delay"],
+    "PACS": ["pacs", "examination", "report_delay"],
+    "EMR": ["emr", "consultation", "doctor"],
+    "医保系统": ["insurance", "payment", "refund"],
+    "预约系统": ["appointment_sys", "appointment", "queue"],
+    "叫号系统": ["queue_sys", "queue"]
+  }
+}

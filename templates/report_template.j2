@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投诉根因反向追溯报告</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 35px;
+            padding-left: 10px;
+            border-left: 4px solid #3498db;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 20px;
+        }
+        .info-box {
+            background: linear-gradient(135deg, #ecf0f1 0%, #d5dbdb 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .info-item {
+            margin: 5px 0;
+        }
+        .label {
+            font-weight: bold;
+            color: #2980b9;
+            display: inline-block;
+            min-width: 80px;
+        }
+        .content-box {
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #e0e0e0;
+            margin: 15px 0;
+        }
+        .chain {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .chain-nested {
+            margin-left: 30px;
+            border-left-color: #9b59b6;
+            background: #fafafa;
+        }
+        .chain-level {
+            color: #e74c3c;
+            font-weight: bold;
+            background: #fdedec;
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+        .cause-box {
+            background: linear-gradient(135deg, #fef9e7 0%, #fcf3cf 100%);
+            border-left: 4px solid #f39c12;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .effect-box {
+            background: linear-gradient(135deg, #ebf5fb 0%, #d4e6f1 100%);
+            border-left: 4px solid #3498db;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .reasoning {
+            font-style: italic;
+            color: #7f8c8d;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 3px;
+            margin-top: 8px;
+        }
+        .recommendation {
+            background: linear-gradient(135deg, #e8f8f5 0%, #d1f2eb 100%);
+            border-left: 4px solid #1abc9c;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .priority-high {
+            color: #e74c3c;
+            font-weight: bold;
+            background: #fdedec;
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+        .priority-medium {
+            color: #f39c12;
+            font-weight: bold;
+            background: #fef9e7;
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+        .priority-low {
+            color: #95a5a6;
+            background: #f8f9fa;
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+        .summary {
+            background: linear-gradient(135deg, #ebdef0 0%, #d7bde2 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 16px;
+        }
+        .category-dist {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .category-tag {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .category-tag.process { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); }
+        .category-tag.system { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); }
+        .category-tag.personnel { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); }
+        .category-tag.management { background: linear-gradient(135deg, #27ae60 0%, #229954 100%); }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>投诉根因反向追溯报告</h1>
+
+        <div class="info-box">
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">投诉编号：</span>{{ report.complaint_id }}
+                </div>
+                <div class="info-item">
+                    <span class="label">投诉人：</span>{{ report.complainant }}
+                </div>
+                <div class="info-item">
+                    <span class="label">被投诉科室：</span>{{ report.department }}
+                </div>
+                <div class="info-item">
+                    <span class="label">投诉时间：</span>{{ report.timestamp }}
+                </div>
+                <div class="info-item">
+                    <span class="label">生成时间：</span>{{ report.created_at }}
+                </div>
+            </div>
+        </div>
+
+        <h2>投诉内容</h2>
+        <div class="content-box">{{ report.complaint_content }}</div>
+
+        <h2>报告摘要</h2>
+        <div class="summary">{{ report.get_summary() }}</div>
+
+        {% if report.category_distribution %}
+        <h2>根因分类分布</h2>
+        <div class="category-dist">
+            {% for cat_key, data in report.category_distribution.items() %}
+            <span class="category-tag {{ cat_key }}">{{ cat_key }}: {{ data.count }}条 ({{ data.percentage }}%)</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if report.causality_chains %}
+        <h2>因果链分析</h2>
+        {% for chain in report.causality_chains %}
+        {{ render_chain(chain, loop.index) }}
+        {% endfor %}
+        {% endif %}
+
+        {% if report.classified_causes %}
+        <h2>根因分类</h2>
+        {% for cause in report.classified_causes %}
+        <div class="cause-box">
+            <strong>类别：</strong>{{ cause.category }} &gt; {{ cause.subtype.name if cause.subtype else '未分类' }}
+            <span class="priority-medium">(置信度: {{ '%.0f'|format(cause.confidence * 100) }}%)</span><br>
+            <strong>根因：</strong>{{ cause.chain.cause }}<br>
+            <strong>表现：</strong>{{ cause.chain.effect }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        {% if report.recommendations %}
+        <h2>处理建议</h2>
+        {% for rec in report.recommendations %}
+        <div class="recommendation">
+            <span class="priority-{{ rec.priority.value }}">[{{ {'high': '高', 'medium': '中', 'low': '低'}[rec.priority.value] }}优先级]</span>
+            <strong>{{ rec.suggestion }}</strong><br>
+            <span class="label">原因：</span>{{ rec.reason }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <div class="footer">
+            本报告由投诉根因反向追溯系统自动生成<br>
+            Report generated by Complaint Root Cause Tracer
+        </div>
+    </div>
+</body>
+</html>
